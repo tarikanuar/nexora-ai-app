@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexora AI — Enterprise AI Agent & Automation SaaS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body { background-color: #09090b; color: #f4f4f5; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .glass-card { background: linear-gradient(145deg, #18181b 0%, #121215 100%); border: 1px solid #27272a; }
+    .nav-active { background: #2563eb; color: #ffffff; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35); }
+    .bottom-active { color: #3b82f6; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col md:flex-row pb-20 md:pb-0">
+
+  <!-- Top App Header (Mobile & Desktop) -->
+  <header class="md:hidden flex items-center justify-between px-4 py-3 bg-zinc-950/90 backdrop-blur border-b border-zinc-800 sticky top-0 z-40">
+    <div class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white shadow-lg shadow-blue-600/30">
+        <i class="fa-solid fa-robot text-sm"></i>
+      </div>
+      <div>
+        <span class="font-bold text-base text-white tracking-tight">Nexora AI</span>
+        <span class="ml-1.5 text-[10px] bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 px-1.5 py-0.5 rounded font-medium">PRO SAAS</span>
+      </div>
+    </div>
+    <button onclick="openModal()" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center gap-1.5">
+      <i class="fa-solid fa-plus"></i> Agent
+    </button>
+  </header>
+
+  <!-- Desktop Sidebar -->
+  <aside class="hidden md:flex w-64 bg-zinc-950 border-r border-zinc-800 flex-col justify-between p-4 sticky top-0 h-screen">
+    <div>
+      <div class="flex items-center gap-2.5 font-bold text-xl text-white mb-8 px-2">
+        <div class="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white">
+          <i class="fa-solid fa-robot text-base"></i>
+        </div>
+        <span>Nexora AI</span>
+      </div>
+
+      <nav class="space-y-1.5">
+        <button onclick="showTab('overview', this)" class="nav-btn nav-active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+          <i class="fa-solid fa-chart-line w-5"></i> Overview
+        </button>
+        <button onclick="showTab('agents', this)" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-400 hover:bg-zinc-900 hover:text-white transition">
+          <i class="fa-solid fa-brain w-5"></i> AI Agents
+        </button>
+        <button onclick="showTab('playground', this)" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-400 hover:bg-zinc-900 hover:text-white transition">
+          <i class="fa-solid fa-comments w-5"></i> Live Test Chat
+        </button>
+        <button onclick="showTab('automations', this)" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-400 hover:bg-zinc-900 hover:text-white transition">
+          <i class="fa-solid fa-bolt w-5"></i> Automations
+        </button>
+        <button onclick="showTab('billing', this)" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-400 hover:bg-zinc-900 hover:text-white transition">
+          <i class="fa-solid fa-crown w-5"></i> Subscription
+        </button>
+      </nav>
+    </div>
+
+    <div class="glass-card p-3.5 rounded-xl">
+      <div class="flex justify-between items-center text-xs text-zinc-400 mb-1.5">
+        <span>Starter Plan</span>
+        <span id="sidebar-agent-limit">1 / 1 Agent</span>
+      </div>
+      <div class="w-full bg-zinc-800 h-1.5 rounded-full overflow-hidden mb-3">
+        <div class="bg-blue-500 h-full w-full"></div>
+      </div>
+      <button onclick="showTab('billing')" class="w-full py-2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold rounded-lg transition">
+        Upgrade to Pro ($29/mo)
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 p-4 md:p-8 max-w-6xl mx-auto w-full">
+
+    <!-- 1. OVERVIEW TAB -->
+    <section id="overview" class="tab-section space-y-5">
+      <div class="flex items-center justify-between">
+        <div>
+          <h1 class="text-xl md:text-2xl font-bold text-white">Command Center</h1>
+          <p class="text-xs md:text-sm text-zinc-400">Real-time AI workforce & automation analytics</p>
+        </div>
+        <button onclick="openModal()" class="hidden md:flex bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-xl text-sm font-medium items-center gap-2">
+          <i class="fa-solid fa-plus"></i> Create AI Agent
+        </button>
+      </div>
+
+      <!-- Compact 2x2 Grid on Mobile, 4x1 on Desktop -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
+        <div class="glass-card p-3.5 md:p-5 rounded-2xl">
+          <div class="flex items-center justify-between text-zinc-400 text-xs">
+            <span>Active Agents</span>
+            <i class="fa-solid fa-robot text-blue-400"></i>
+          </div>
+          <h3 id="stat-agents" class="text-xl md:text-2xl font-bold text-white mt-1.5">1</h3>
+          <span class="text-[11px] text-emerald-400 mt-1 inline-block"><i class="fa-solid fa-shield-halved"></i> Proxy Secured</span>
+        </div>
+
+        <div class="glass-card p-3.5 md:p-5 rounded-2xl">
+          <div class="flex items-center justify-between text-zinc-400 text-xs">
+            <span>Conversations</span>
+            <i class="fa-solid fa-message text-purple-400"></i>
+          </div>
+          <h3 class="text-xl md:text-2xl font-bold text-white mt-1.5">1,284</h3>
+          <span class="text-[11px] text-emerald-400 mt-1 inline-block">+24.5% this week</span>
+        </div>
+
+        <div class="glass-card p-3.5 md:p-5 rounded-2xl">
+          <div class="flex items-center justify-between text-zinc-400 text-xs">
+            <span>Leads Captured</span>
+            <i class="fa-solid fa-user-plus text-amber-400"></i>
+          </div>
+          <h3 class="text-xl md:text-2xl font-bold text-white mt-1.5">342</h3>
+          <span class="text-[11px] text-blue-400 mt-1 inline-block">Auto-synced CRM</span>
+        </div>
+
+        <div class="glass-card p-3.5 md:p-5 rounded-2xl">
+          <div class="flex items-center justify-between text-zinc-400 text-xs">
+            <span>Automations</span>
+            <i class="fa-solid fa-bolt text-emerald-400"></i>
+          </div>
+          <h3 class="text-xl md:text-2xl font-bold text-white mt-1.5">890</h3>
+          <span class="text-[11px] text-zinc-400 mt-1 inline-block">99.9% Uptime</span>
+        </div>
+      </div>
+
+      <!-- Visual Analytics Bar Chart -->
+      <div class="glass-card p-4 md:p-5 rounded-2xl">
+        <div class="flex justify-between items-center mb-4">
+          <div>
+            <h2 class="text-sm md:text-base font-semibold text-white">Weekly AI Interactions & Leads</h2>
+            <p class="text-xs text-zinc-400">Last 7 days automated resolution rate</p>
+          </div>
+          <span class="text-xs bg-blue-500/15 text-blue-400 px-2.5 py-1 rounded-lg font-medium">Live Data</span>
+        </div>
+        <div class="grid grid-cols-7 gap-2 items-end h-28 pt-4 px-1">
+          <div class="flex flex-col items-center gap-1.5"><div class="w-full bg-blue-600/40 rounded-t-md h-12"></div><span class="text-[10px] text-zinc-500">Mon</span></div>
+          <div class="flex flex-col items-center gap-1.5"><div class="w-full bg-blue-600/60 rounded-t-md h-16"></div><span class="text-[10px] text-zinc-500">Tue</span></div>
+          <div class="flex flex-col items-center gap-1.5"><div class="w-full bg-blue-600/50 rounded-t-md h-14"></div><span class="text-[10px] text-zinc-500">Wed</span></div>
+          <div class="flex flex-col items-center gap-1.5"><div class="w-full bg-blue-600/80 rounded-t-md h-20"></div><span class="text-[10px] text-zinc-500">Thu</span></div>
+          <div class="flex flex-col items-center gap-1.5"><div class="w-full bg-blue-500 rounded-t-md h-24"></div><span class="text-[10px] text-zinc-500">Fri</span></div>
+          <div class="flex flex-col items-center gap-1.5"><div class="w-full bg-blue-600/70 rounded-t-md h-18"></div><span class="text-[10px] text-zinc-500">Sat</span></div>
+          <div class="flex flex-col items-center gap-1.5"><div class="w-full bg-emerald-500 rounded-t-md h-24"></div><span class="text-[10px] text-white font-semibold">Sun</span></div>
+        </div>
+      </div>
+
+      <!-- Recent Activity Feed -->
+      <div class="glass-card p-4 md:p-5 rounded-2xl">
+        <h2 class="text-sm md:text-base font-semibold text-white mb-3">Live Execution Feed</h2>
+        <div class="space-y-2.5 text-xs md:text-sm">
+          <div class="flex items-center justify-between p-3 bg-zinc-900/80 rounded-xl border border-zinc-800/80">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+              <span><strong>Sales Support Pro</strong> captured lead <span class="text-blue-400">david@globalstore.com</span></span>
+            </div>
+            <span class="text-[11px] text-zinc-500 shrink-0 ml-2">Just now</span>
+          </div>
+          <div class="flex items-center justify-between p-3 bg-zinc-900/80 rounded-xl border border-zinc-800/80">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-blue-500 shrink-0"></span>
+              <span><strong>Webhook Triggered:</strong> Synced order inquiry to Google Sheets</span>
+            </div>
+            <span class="text-[11px] text-zinc-500 shrink-0 ml-2">12m ago</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. AI AGENTS TAB -->
+    <section id="agents" class="tab-section hidden space-y-5">
+      <div class="flex items-center justify-between">
+        <div>
+          <h1 class="text-xl md:text-2xl font-bold text-white">AI Agents Studio</h1>
+          <p class="text-xs md:text-sm text-zinc-400">Build, train & deploy hybrid business agents</p>
+        </div>
+        <button onclick="openModal()" class="bg-blue-600 hover:bg-blue-500 text-white px-3.5 py-2 rounded-xl text-xs md:text-sm font-medium">
+          + New Agent
+        </button>
+      </div>
+
+      <div id="agents-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="glass-card p-4 md:p-5 rounded-2xl flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-start">
+              <div>
+                <h3 class="font-bold text-base md:text-lg text-white">E-Commerce Sales & Support</h3>
+                <p class="text-xs text-zinc-400 mt-0.5">Model: Gemini 2.5 Flash • Knowledge: 3 Docs</p>
+              </div>
+              <span class="text-[11px] bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded-full">Active</span>
+            </div>
+            <p class="text-xs md:text-sm text-zinc-300 mt-3 bg-zinc-950 p-3 rounded-xl border border-zinc-800">
+              "You are an expert B2B & e-commerce assistant. Answer product queries, qualify leads, and trigger booking webhooks."
+            </p>
+          </div>
+          <div class="flex items-center justify-between mt-4 pt-3 border-t border-zinc-800 text-xs">
+            <span class="text-zinc-400"><i class="fa-solid fa-lock text-emerald-400 mr-1"></i> Key Encrypted</span>
+            <div class="flex gap-3">
+              <button onclick="showTab('playground')" class="text-emerald-400 font-medium hover:underline">Test Chat</button>
+              <button onclick="alert('Widget Script Copied! Paste inside <head> of any website.')" class="text-blue-400 font-medium hover:underline">Embed Code</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. LIVE PLAYGROUND CHAT TAB -->
+    <section id="playground" class="tab-section hidden space-y-4">
+      <div>
+        <h1 class="text-xl md:text-2xl font-bold text-white">Live Agent Simulator</h1>
+        <p class="text-xs md:text-sm text-zinc-400">Test how your AI agent responds to customers before embedding</p>
+      </div>
+
+      <div class="glass-card rounded-2xl overflow-hidden flex flex-col h-[420px]">
+        <div class="bg-zinc-900 px-4 py-3 border-b border-zinc-800 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+            <span class="text-sm font-semibold text-white">E-Commerce Sales & Support</span>
+          </div>
+          <span class="text-[11px] text-zinc-400">Sandbox Mode</span>
+        </div>
+
+        <div id="chat-messages" class="flex-1 p-4 overflow-y-auto space-y-3 text-sm">
+          <div class="bg-zinc-900 border border-zinc-800 text-zinc-200 p-3 rounded-2xl rounded-tl-none max-w-[85%]">
+            Hello! I am your Nexora AI Agent. Ask me anything about pricing, products, or booking a demo!
+          </div>
+        </div>
+
+        <div class="p-3 bg-zinc-900 border-t border-zinc-800 flex gap-2">
+          <input id="chat-input" type="text" placeholder="Type a test customer message..." class="flex-1 bg-zinc-950 border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-blue-500">
+          <button onclick="sendTestMessage()" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-xl text-sm font-medium">
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. AUTOMATIONS TAB -->
+    <section id="automations" class="tab-section hidden space-y-4">
+      <div>
+        <h1 class="text-xl md:text-2xl font-bold text-white">Hybrid Automations</h1>
+        <p class="text-xs md:text-sm text-zinc-400">Trigger real-world actions automatically from AI chats</p>
+      </div>
+
+      <div class="space-y-3">
+        <div class="glass-card p-4 rounded-2xl flex items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs bg-emerald-500/15 text-emerald-400 px-2 py-0.5 rounded font-medium">Webhook</span>
+              <h3 class="font-semibold text-sm md:text-base text-white">Lead Captured → Google Sheets & CRM</h3>
+            </div>
+            <p class="text-xs text-zinc-400 mt-1">Extracts customer email, phone & intent automatically.</p>
+          </div>
+          <input type="checkbox" checked class="w-5 h-5 accent-blue-600 shrink-0">
+        </div>
+
+        <div class="glass-card p-4 rounded-2xl flex items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs bg-purple-500/15 text-purple-400 px-2 py-0.5 rounded font-medium">Calendar</span>
+              <h3 class="font-semibold text-sm md:text-base text-white">Meeting Request → Auto-Book Slot</h3>
+            </div>
+            <p class="text-xs text-zinc-400 mt-1">Checks availability and sends calendar invite via email.</p>
+          </div>
+          <input type="checkbox" checked class="w-5 h-5 accent-blue-600 shrink-0">
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. BILLING & SUBSCRIPTION TAB -->
+    <section id="billing" class="tab-section hidden space-y-5">
+      <div>
+        <h1 class="text-xl md:text-2xl font-bold text-white">SaaS Plans & Billing</h1>
+        <p class="text-xs md:text-sm text-zinc-400">Monetize your platform with global & Indian payment gateways</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="glass-card p-5 rounded-2xl">
+          <h3 class="text-base font-bold text-white">Starter Plan</h3>
+          <p class="text-2xl font-bold text-white mt-1">$0 <span class="text-xs font-normal text-zinc-400">/ month</span></p>
+          <ul class="mt-4 space-y-2 text-xs md:text-sm text-zinc-300">
+            <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i> 1 Active AI Agent</li>
+            <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i> 50 AI Responses / month</li>
+            <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i> Standard API Proxy Security</li>
+          </ul>
+          <button class="mt-5 w-full py-2.5 bg-zinc-800 text-zinc-400 rounded-xl text-xs font-semibold">Current Active Plan</button>
+        </div>
+
+        <div class="glass-card p-5 rounded-2xl border-2 border-blue-600 relative">
+          <span class="absolute -top-2.5 right-4 bg-blue-600 text-white text-[10px] px-2.5 py-0.5 rounded-full font-bold">RECOMMENDED</span>
+          <h3 class="text-base font-bold text-white">Pro Business</h3>
+          <p class="text-2xl font-bold text-white mt-1">$29 <span class="text-xs font-normal text-zinc-400">/ month</span></p>
+          <ul class="mt-4 space-y-2 text-xs md:text-sm text-zinc-300">
+            <li><i class="fa-solid fa-check text-blue-400 mr-2"></i> Unlimited AI Agents & Knowledge Bases</li>
+            <li><i class="fa-solid fa-check text-blue-400 mr-2"></i> 10,000 AI Messages / month</li>
+            <li><i class="fa-solid fa-check text-blue-400 mr-2"></i> White-Label Custom Branding</li>
+            <li><i class="fa-solid fa-check text-blue-400 mr-2"></i> Full Webhook & CRM Automations</li>
+          </ul>
+          <button onclick="alert('Next Step: Connect Lemon Squeezy (Global) or Razorpay (India UPI) checkout here!')" class="mt-5 w-full py-2.5 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-semibold shadow-lg shadow-blue-600/30">
+            Upgrade to Pro
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Bottom Navigation App Bar -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 bg-zinc-950/95 backdrop-blur border-t border-zinc-800 flex justify-around items-center py-2 z-40">
+    <button onclick="showTab('overview', null, this)" class="mob-btn bottom-active flex flex-col items-center text-[11px] gap-1 px-2 py-1">
+      <i class="fa-solid fa-chart-line text-base"></i><span>Home</span>
+    </button>
+    <button onclick="showTab('agents', null, this)" class="mob-btn text-zinc-400 flex flex-col items-center text-[11px] gap-1 px-2 py-1">
+      <i class="fa-solid fa-brain text-base"></i><span>Agents</span>
+    </button>
+    <button onclick="showTab('playground', null, this)" class="mob-btn text-zinc-400 flex flex-col items-center text-[11px] gap-1 px-2 py-1">
+      <i class="fa-solid fa-comments text-base"></i><span>Test AI</span>
+    </button>
+    <button onclick="showTab('automations', null, this)" class="mob-btn text-zinc-400 flex flex-col items-center text-[11px] gap-1 px-2 py-1">
+      <i class="fa-solid fa-bolt text-base"></i><span>Flows</span>
+    </button>
+    <button onclick="showTab('billing', null, this)" class="mob-btn text-zinc-400 flex flex-col items-center text-[11px] gap-1 px-2 py-1">
+      <i class="fa-solid fa-crown text-base"></i><span>Pro</span>
+    </button>
+  </nav>
+
+  <!-- Create Agent Modal -->
+  <div id="agent-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="glass-card p-5 rounded-2xl max-w-md w-full space-y-4">
+      <div class="flex justify-between items-center">
+        <h3 class="text-base font-bold text-white">Deploy New AI Agent</h3>
+        <button onclick="closeModal()" class="text-zinc-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <div>
+        <label class="text-xs text-zinc-400">Agent Name</label>
+        <input id="new-agent-name" type="text" placeholder="e.g., Real Estate Lead Bot" class="w-full mt-1 p-2.5 bg-zinc-950 border border-zinc-
