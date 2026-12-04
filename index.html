@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nexora AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+:root {
+  --bg: #ffffff; --side: #f0f4f9; --card: #f0f4f9; --card2: #e4eaf2;
+  --txt: #1f1f1f; --mut: #5f6368; --btn: #1f1f1f; --btxt: #ffffff;
+  --bar: #c4c7c5; --bara: #1f1f1f; --abg: #d3e3fd; --atxt: #041e49;
+}
+html.dark {
+  --bg: #131314; --side: #1e1f20; --card: #1e1f20; --card2: #282a2c;
+  --txt: #e3e3e3; --mut: #9aa0a6; --btn: #e3e3e3; --btxt: #131314;
+  --bar: #3c4043; --bara: #e3e3e3; --abg: #004a77; --atxt: #c2e7ff;
+}
+body, button, input, textarea { font-family: 'Inter', system-ui, sans-serif; font-style: normal; }
+body { background: var(--bg); color: var(--txt); transition: background .2s, color .2s; }
+.s-side { background: var(--side); }
+.s-card { background: var(--card); }
+.s-card2 { background: var(--card2); }
+.s-mut { color: var(--mut); }
+.s-btn { background: var(--btn); color: var(--btxt); }
+.s-in { background: var(--card); color: var(--txt); border: 1px solid transparent; }
+.s-in:focus { outline: none; background: var(--card2); border-color: var(--mut); }
+.nav-on { background: var(--abg); color: var(--atxt) !important; font-weight: 600; }
+.mob-on { color: var(--txt) !important; font-weight: 600; }
+.grad { background: linear-gradient(90deg, #4285f4, #9b72cb, #d96570); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+</style>
+</head>
+<body class="min-h-screen antialiased">
+
+<!-- 1. AUTH SCREEN -->
+<div id="auth-screen" class="min-h-screen flex items-center justify-center p-5 relative">
+  <button type="button" onclick="toggleTheme()" aria-label="Theme" class="s-card fixed top-5 right-5 w-10 h-10 rounded-full flex items-center justify-center">
+    <svg class="ico-sun w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+    <svg class="ico-moon hidden w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+  </button>
+
+  <div class="w-full max-w-sm space-y-6">
+    <div class="text-center space-y-2">
+      <div class="s-card w-14 h-14 rounded-2xl flex items-center justify-center mx-auto">
+        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="url(#g1)">
+          <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4285f4"/><stop offset="50%" stop-color="#9b72cb"/><stop offset="100%" stop-color="#d96570"/></linearGradient></defs>
+          <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/>
+        </svg>
+      </div>
+      <h1 class="text-3xl font-semibold">Nexora <span class="grad">AI</span></h1>
+      <p id="a-sub" class="text-sm s-mut">Sign in to continue to your workspace</p>
+    </div>
+
+    <div class="s-card grid grid-cols-2 p-1 rounded-full">
+      <button type="button" id="b-in" onclick="setMode('login')" class="s-btn py-2.5 text-xs font-semibold rounded-full">Sign In</button>
+      <button type="button" id="b-up" onclick="setMode('signup')" class="py-2.5 text-xs font-semibold rounded-full s-mut">Create Account</button>
+    </div>
+
+    <div id="a-msg" class="hidden text-xs p-3.5 rounded-2xl"></div>
+
+    <form onsubmit="doAuth(event)" class="space-y-4">
+      <div>
+        <label class="text-xs s-mut pl-1">Email address</label>
+        <input id="a-em" type="email" required placeholder="name@company.com" class="s-in w-full mt-1 px-4 py-3.5 rounded-2xl text-sm">
+      </div>
+      <div>
+        <label class="text-xs s-mut pl-1">Password</label>
+        <input id="a-pw" type="password" required minlength="6" placeholder="Min. 6 characters" class="s-in w-full mt-1 px-4 py-3.5 rounded-2xl text-sm">
+      </div>
+      <button id="a-btn" type="submit" class="s-btn w-full py-3.5 font-semibold rounded-full text-sm">Continue →</button>
+    </form>
+
+    <p class="text-center text-[11px] s-mut"><i class="fa-solid fa-shield-halved text-emerald-500 mr-1"></i>Secured by Supabase Auth</p>
+  </div>
+</div>
+
+<!-- 2. MAIN APP -->
+<div id="app-shell" class="hidden min-h-screen flex-col md:flex-row pb-20 md:pb-0">
+  <header class="md:hidden flex items-center justify-between px-4 py-3.5 sticky top-0 z-40" style="background:var(--bg)">
+    <div class="flex items-center gap-2 font-semibold text-lg"><span class="grad text-xl">✦</span><span>Nexora AI</span></div>
+    <div class="flex items-center gap-2">
+      <button type="button" onclick="toggleTheme()" class="s-card w-9 h-9 rounded-full flex items-center justify-center">
+        <svg class="ico-sun w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+        <svg class="ico-moon hidden w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      </button>
+      <button type="button" onclick="modal(1)" class="s-btn text-xs font-medium px-3.5 py-2 rounded-full">+ New</button>
+      <button type="button" onclick="doOut()" class="s-card w-9 h-9 rounded-full flex items-center justify-center text-xs s-mut"><i class="fa-solid fa-right-from-bracket"></i></button>
+    </div>
+  </header>
+
+  <aside class="hidden md:flex w-64 s-side flex-col justify-between p-4 sticky top-0 h-screen">
+    <div>
+      <div class="flex items-center justify-between mb-6 px-2">
+        <span class="font-semibold text-xl"><span class="grad mr-1.5">✦</span>Nexora AI</span>
+        <button type="button" onclick="toggleTheme()" class="s-card2 w-8 h-8 rounded-full flex items-center justify-center">
+          <svg class="ico-sun w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+          <svg class="ico-moon hidden w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </button>
+      </div>
+      <button type="button" onclick="modal(1)" class="s-card2 w-full py-2.5 px-4 rounded-full text-sm font-medium text-left mb-5">+ New AI Agent</button>
+      <nav class="space-y-1">
+        <button type="button" data-tab="t-ov" onclick="tab('t-ov')" class="n-btn nav-on w-full flex items-center gap-3 px-4 py-2.5 rounded-full text-sm"><i class="fa-solid fa-chart-line w-4"></i>Overview</button>
+        <button type="button" data-tab="t-ag" onclick="tab('t-ag')" class="n-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-full text-sm s-mut"><i class="fa-solid fa-robot w-4"></i>AI Agents</button>
+        <button type="button" data-tab="t-ch" onclick="tab('t-ch')" class="n-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-full text-sm s-mut"><i class="fa-solid fa-message w-4"></i>Live Chat</button>
+        <button type="button" data-tab="t-fl" onclick="tab('t-fl')" class="n-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-full text-sm s-mut"><i class="fa-solid fa-bolt w-4"></i>Flows</button>
+        <button type="button" data-tab="t-pr" onclick="tab('t-pr')" class="n-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-full text-sm s-mut"><i class="fa-solid fa-crown w-4"></i>Upgrade</button>
+      </nav>
+    </div>
+    <div class="flex items-center justify-between px-3 py-2">
+      <span id="u-em" class="text-xs s-mut truncate max-w-[150px]"></span>
+      <button type="button" onclick="doOut()" class="text-xs s-mut hover:text-red-400"><i class="fa-solid fa-right-from-bracket"></i></button>
+    </div>
+  </aside>
+
+  <main class="flex-1 p-4 md:p-8 max-w-5xl mx-auto w-full">
+    <section id="t-ov" class="sec space-y-5">
+      <div>
+        <h1 class="text-2xl md:text-3xl font-semibold">Hello, <span class="grad">Commander</span></h1>
+        <p class="text-xs s-mut mt-1">Signed in as <span id="w-em"></span></p>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="s-card p-4 rounded-3xl"><div class="flex justify-between s-mut text-xs"><span>Saved Agents</span><i class="fa-solid fa-robot"></i></div><h3 id="st-ag" class="text-2xl font-semibold mt-2">0</h3><span class="text-[11px] text-emerald-500">Cloud Synced</span></div>
+        <div class="s-card p-4 rounded-3xl"><div class="flex justify-between s-mut text-xs"><span>Conversations</span><i class="fa-solid fa-message"></i></div><h3 class="text-2xl font-semibold mt-2">1,284</h3><span class="text-[11px] text-emerald-500">+24.5% week</span></div>
+        <div class="s-card p-4 rounded-3xl"><div class="flex justify-between s-mut text-xs"><span>Leads</span><i class="fa-solid fa-user-plus"></i></div><h3 class="text-2xl font-semibold mt-2">342</h3><span class="text-[11px] s-mut">CRM Synced</span></div>
+        <div class="s-card p-4 rounded-3xl"><div class="flex justify-between s-mut text-xs"><span>Automations</span><i class="fa-solid fa-bolt"></i></div><h3 class="text-2xl font-semibold mt-2">890</h3><span class="text-[11px] s-mut">99.9% Uptime</span></div>
+      </div>
+      <div class="s-card p-5 rounded-3xl">
+        <div class="flex justify-between items-center mb-4">
+          <div><h2 class="text-sm font-semibold">Weekly AI Activity</h2><p class="text-xs s-mut">Last 7 days</p></div>
+          <span class="s-card2 text-xs px-3 py-1 rounded-full">Live</span>
+        </div>
+        <div class="grid grid-cols-7 gap-2 items-end h-28 pt-4">
+          <div class="flex flex-col items-center gap-1"><div class="w-full rounded-t-lg h-12" style="background:var(--bar)"></div><span class="text-[10px] s-mut">Mon</span></div>
+          <div class="flex flex-col items-center gap-1"><div class="w-full rounded-t-lg h-16" style="background:var(--bar)"></div><span class="text-[10px] s-mut">Tue</span></div>
+          <div class="flex flex-col items-center gap-1"><div class="w-full rounded-t-lg h-14" style="background:var(--bar)"></div><span class="text-[10px] s-mut">Wed</span></div>
+          <div class="flex flex-col items-center gap-1"><div class="w-full rounded-t-lg h-20" style="background:var(--bar)"></div><span class="text-[10px] s-mut">Thu</span></div>
+          <div class="flex flex-col items-center gap-1"><div class="w-full rounded-t-lg h-24" style="background:var(--bar)"></div><span class="text-[10px] s-mut">Fri</span></div>
+          <div class="flex flex-col items-center gap-1"><div class="w-full rounded-t-lg h-16" style="background:var(--bar)"></div><span class="text-[10px] s-mut">Sat</span></div>
+          <div class="flex flex-col items-center gap-1"><div class="w-full rounded-t-lg h-24" style="background:var(--bara)"></div><span class="text-[10px] font-semibold">Sun</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="t-ag" class="sec hidden space-y-4">
+      <div class="flex justify-between items-center">
+        <div><h1 class="text-2xl font-semibold">AI Agents</h1><p class="text-xs s-mut">Saved permanently in Supabase</p></div>
+        <button type="button" onclick="modal(1)" class="s-btn px-4 py-2 rounded-full text-xs font-semibold">+ New</button>
+      </div>
+      <div id="ag-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <section id="t-ch" class="sec hidden flex flex-col h-[calc(100vh-155px)] md:h-[calc(100vh-80px)]">
+      <div class="flex justify-between items-center pb-3">
+        <h1 id="c-title" class="text-lg font-semibold">Nexora AI Agent</h1>
+        <span class="s-card text-[11px] px-3 py-1 rounded-full s-mut">Sandbox</span>
+      </div>
+      <div id="c-box" class="flex-1 overflow-y-auto py-3 space-y-5 text-sm">
+        <div class="flex items-start gap-3">
+          <div class="s-card w-8 h-8 rounded-full flex items-center justify-center shrink-0"><span class="grad text-sm">✦</span></div>
+          <div class="pt-1">Hello! Create or select an AI Agent to start testing.</div>
+        </div>
+      </div>
+      <div class="s-card flex items-center gap-2 rounded-full p-2 pl-5 mt-2">
+        <input id="c-in" type="text" placeholder="Ask Nexora AI..." onkeydown="if(event.key==='Enter')sendMsg()" class="flex-1 bg-transparent text-sm focus:outline-none" style="color:var(--txt)">
+        <button type="button" onclick="sendMsg()" class="s-btn w-10 h-10 rounded-full flex items-center justify-center shrink-0"><i class="fa-solid fa-arrow-up"></i></button>
+      </div>
+    </section>
+
+    <section id="t-fl" class="sec hidden space-y-4">
+      <h1 class="text-2xl font-semibold">Automations</h1>
+      <div class="s-card p-5 rounded-3xl flex justify-between items-center"><div><span class="s-card2 text-[11px] px-2.5 py-1 rounded-full">Webhook</span><h3 class="font-semibold text-sm mt-2">Lead Captured → Google Sheets</h3></div><input type="checkbox" checked class="w-5 h-5 accent-blue-500"></div>
+      <div class="s-card p-5 rounded-3xl flex justify-between items-center"><div><span class="s-card2 text-[11px] px-2.5 py-1 rounded-full">Calendar</span><h3 class="font-semibold text-sm mt-2">Meeting Request → Auto-Book</h3></div><input type="checkbox" checked class="w-5 h-5 accent-blue-500"></div>
+    </section>
+
+    <section id="t-pr" class="sec hidden space-y-4">
+      <h1 class="text-2xl font-semibold">Plans & Billing</h1>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="s-card p-6 rounded-3xl"><h3 class="font-semibold">Starter</h3><p class="text-3xl font-semibold mt-2">$0 <span class="text-xs s-mut">/mo</span></p><ul class="mt-4 space-y-2 text-xs s-mut"><li>✓ 1 Active AI Agent</li><li>✓ 50 Responses/mo</li></ul><button type="button" class="s-card2 mt-5 w-full py-3 rounded-full text-xs font-semibold s-mut">Current Plan</button></div>
+        <div class="s-card p-6 rounded-3xl"><h3 class="font-semibold">Pro Business</h3><p class="text-3xl font-semibold mt-2">$29 <span class="text-xs s-mut">/mo</span></p><ul class="mt-4 space-y-2 text-xs"><li>✓ Unlimited AI Agents</li><li>✓ 10,000 Messages/mo</li><li>✓ Full Automations</li></ul><button type="button" onclick="alert('Payment connects in Step 4!')" class="s-btn mt-5 w-full py-3 rounded-full text-xs font-semibold">Upgrade to Pro</button></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="md:hidden s-side fixed bottom-0 inset-x-0 flex justify-around py-2.5 z-40">
+    <button type="button" data-tab="t-ov" onclick="tab('t-ov')" class="m-btn mob-on flex flex-col items-center text-[11px] gap-1"><i class="fa-solid fa-chart-line text-base"></i><span>Home</span></button>
+    <button type="button" data-tab="t-ag" onclick="tab('t-ag')" class="m-btn s-mut flex flex-col items-center text-[11px] gap-1"><i class="fa-solid fa-robot text-base"></i><span>Agents</span></button>
+    <button type="button" data-tab="t-ch" onclick="tab('t-ch')" class="m-btn s-mut flex flex-col items-center text-[11px] gap-1"><i class="fa-solid fa-message text-base"></i><span>Chat</span></button>
+    <button type="button" data-tab="t-fl" onclick="tab('t-fl')" class="m-btn s-mut flex flex-col items-center text-[11px] gap-1"><i class="fa-solid fa-bolt text-base"></i><span>Flows</span></button>
+    <button type="button" data-tab="t-pr" onclick="tab('t-pr')" class="m-btn s-mut flex flex-col items-center text-[11px] gap-1"><i class="fa-solid fa-crown text-base"></i><span>Pro</span></button>
+  </nav>
+
+  <div id="ag-mod" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="s-card p-6 rounded-3xl max-w-md w-full space-y-3">
+      <div class="flex justify-between"><h3 class="font-semibold">New AI Agent</h3><button type="button" onclick="modal(0)" class="s-mut"><i class="fa-solid fa-xmark"></i></button></div>
+      <input id="na-n" placeholder="Agent Name (e.g. Sales Bot)" class="s-card2 w-full px-4 py-3 rounded-2xl text-sm focus:outline-none" style="color:var(--txt)">
+      <input id="na-r" placeholder="Role (e.g. E-Commerce Support)" class="s-card2 w-full px-4 py-3 rounded-2xl text-sm focus:outline-none" style="color:var(--txt)">
+      <textarea id="na-p" rows="3" placeholder="System Prompt (how the AI should behave)..." class="s-card2 w-full px-4 py-3 rounded-2xl text-sm focus:outline-none" style="color:var(--txt)"></textarea>
+      <button id="na-btn" type="button" onclick="addAg()" class="s-btn w-full py-3 rounded-full text-sm font-semibold">Save Agent to Cloud</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCRIPT 1: UI & THEME -->
+<script>
+var mode = 'login';
+var agentsList = [];
+var activeAgent = null;
+
+function esc(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function msg(t, err) {
+  var b = document.getElementById('a-msg');
+  if (!b) return;
+  b.className = 'text-xs p-3.5 rounded-2xl ' + (err ? 'bg-red-500/15 text-red-400' : 'bg-emerald-500/15 text-emerald-400');
+  b.innerText = t;
+}
+
+function applyTheme(t) {
+  var isLight = (t === 'light');
+  document.documentElement.classList.toggle('dark', !isLight);
+  document.querySelectorAll('.ico-sun').forEach(function(el) { el.classList.toggle('hidden', isLight); });
+  document.querySelectorAll('.ico-moon').forEach(function(el) { el.classList.toggle('hidden', !isLight); });
+  try { localStorage.setItem('nx_t', t); } catch (e) {}
+}
+
+function toggleTheme() {
+  applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
+}
+try { applyTheme(localStorage.getItem('nx_t') || 'dark'); } catch (e) { applyTheme('dark'); }
+
+function setMode(m) {
+  mode = m;
+  document.getElementById('a-msg').className = 'hidden';
+  document.getElementById('b-in').className = (m === 'login' ? 's-btn' : 's-mut') + ' py-2.5 text-xs font-semibold rounded-full';
+  document.getElementById('b-up').className = (m === 'signup' ? 's-btn' : 's-mut') + ' py-2.5 text-xs font-semibold rounded-full';
+  document.getElementById('a-btn').innerText = (m === 'login') ? 'Continue →' : 'Create Free Account →';
+  document.getElementById('a-sub').innerText = (m === 'login') ? 'Sign in to continue to your workspace' : 'Create your Nexora AI account';
+}
+
+function tab(id) {
+  document.querySelectorAll('.sec').forEach(function(x) { x.classList.add('hidden'); });
+  document.getElementById(id).classList.remove('hidden');
+  document.querySelectorAll('.n-btn').forEach(function(b) {
+    var on = b.getAttribute('data-tab') === id;
+    b.classList.toggle('nav-on', on);
+    b.classList.toggle('s-mut', !on);
+  });
+  document.querySelectorAll('.m-btn').forEach(function(b) {
+    var on = b.getAttribute('data-tab') === id;
+    b.classList.toggle('mob-on', on);
+    b.classList.toggle('s-mut', !on);
+  });
+}
+
+function modal(o) {
+  var m = document.getElementById('ag-mod');
+  m.classList.toggle('hidden', !o);
+  m.classList.toggle('flex', !!o);
+}
+
+function setChatAgent(ag, goTab) {
+  activeAgent = ag;
+  document.getElementById('c-title').innerText = ag.name;
+  document.getElementById('c-box').innerHTML =
+    '<div class="flex items-start gap-3">' +
+    '<div class="s-card w-8 h-8 rounded-full flex items-center justify-center shrink-0"><span class="grad text-sm">✦</span></div>' +
+    '<div class="pt-1">Hello! I am <strong>' + esc(ag.name) + '</strong>. Ask me anything!</div></div>';
+  if (goTab) tab('t-ch');
+}
+
+function pickAg(id) {
+  var found = agentsList.find(function(x) { return x.id === id; });
+  if (found) setChatAgent(found, true);
+}
+
+function sendMsg() {
+  var i = document.getElementById('c-in');
+  var t = i.value.trim();
+  if (!t) return;
+  var b = document.getElementById('c-box');
+  b.insertAdjacentHTML('beforeend',
+    '<div class="flex justify-end"><div class="s-card px-4 py-2.5 rounded-3xl max-w-[82%]">' + esc(t) + '</div></div>');
+  i.value = '';
+  b.scrollTop = b.scrollHeight;
+  var nm = activeAgent ? activeAgent.name : 'Nexora AI';
+  setTimeout(function() {
+    b.insertAdjacentHTML('beforeend',
+      '<div class="flex items-start gap-3">' +
+      '<div class="s-card w-8 h-8 rounded-full flex items-center justify-center shrink-0"><span class="grad text-sm">✦</span></div>' +
+      '<div class="pt-1"><strong>' + esc(nm) + ' (Sandbox):</strong> Got "' + esc(t) + '". Next step: connect Gemini AI Proxy!</div></div>');
+    b.scrollTop = b.scrollHeight;
+  }, 450);
+}
+</script>
+
+<!-- SCRIPT 2: SUPABASE AUTH & DATABASE -->
+<script>
+var sb = null;
+var currentUser = null;
+var loadedUid = null;
+var SB_URL = 'https://hpujangldgkflfnysiis.supabase.co';
+var SB_KEY = 'sb_publishable_mh7ZF4CQMCkfvBLUejnuug_sy6but33';
+
+function setUI(s) {
+  var a = document.getElementById('auth-screen');
+  var p = document.getElementById('app-shell');
+  if (s && s.user) {
+    currentUser = s.user;
+    a.classList.add('hidden');
+    p.classList.remove('hidden');
+    p.classList.add('flex');
+    document.getElementById('u-em').innerText = s.user.email;
+    document.getElementById('w-em').innerText = s.user.email;
+    if (loadedUid !== s.user.id) {
+      loadedUid = s.user.id;
+      loadAgents();
+    }
+  } else {
+    currentUser = null;
+    loadedUid = null;
+    activeAgent = null;
+    p.classList.add('hidden');
+    p.classList.remove('flex');
+    a.classList.remove('hidden');
+  }
+}
+
+try {
+  if (window.supabase) {
+    sb = window.supabase.createClient(SB_URL, SB_KEY);
+    sb.auth.onAuthStateChange(function(_, s) { setUI(s); });
+    sb.auth.getSession().then(function(r) { if (r && r.data) setUI(r.data.session); });
+  }
+} catch (e) {
+  msg('Supabase Error: ' + e.message, true);
+}
+
+async function doAuth(e) {
+  e.preventDefault();
+  if (!sb) { msg('Refresh page to connect.', true); return; }
+  var em = document.getElementById('a-em').value.trim();
+  var pw = document.getElementById('a-pw').value;
+  var btn = document.getElementById('a-btn');
+  btn.disabled = true; btn.innerText = 'Please wait...';
+  try {
+    if (mode === 'login') {
+      var r = await sb.auth.signInWithPassword({ email: em, password: pw });
+      if (r.error) throw r.error;
+    } else {
+      var r2 = await sb.auth.signUp({ email: em, password: pw });
+      if (r2.error) throw r2.error;
+      if (!r2.data.session) msg('Account created! Check Gmail to confirm, then Sign In.', false);
+    }
+  } catch (err) {
+    msg(err.message || 'Authentication failed', true);
+  }
+  btn.disabled = false;
+  btn.innerText = (mode === 'login') ? 'Continue →' : 'Create Free Account →';
+}
+
+function doOut() { if (sb) sb.auth.signOut(); }
+
+async function loadAgents() {
+  if (!sb || !currentUser) return;
+  var grid = document.getElementById('ag-grid');
+  grid.innerHTML = '<p class="text-xs s-mut">Loading saved agents...</p>';
+  var res = await sb.from('agents').select('*').order('created_at', { ascending: false });
+  if (res.error) {
+    grid.innerHTML = '<p class="text-xs text-red-400">Error: ' + esc(res.error.message) + '</p>';
+    return;
+  }
+  agentsList = res.data || [];
+  document.getElementById('st-ag').innerText = agentsList.length;
+  if (agentsList.length === 0) {
+    grid.innerHTML = '<div class="s-card p-6 rounded-3xl text-center space-y-3 col-span-full">' +
+      '<p class="text-sm font-medium">No AI Agents yet</p>' +
+      '<p class="text-xs s-mut">Create your first agent — it saves permanently in your cloud database.</p>' +
+      '<button type="button" onclick="modal(1)" class="s-btn px-5 py-2.5 rounded-full text-xs font-semibold">+ Create First Agent</button></div>';
+    return;
+  }
+  if (!activeAgent) setChatAgent(agentsList[0], false);
+  grid.innerHTML = agentsList.map(function(ag) {
+    return '<div class="s-card p-5 rounded-3xl flex flex-col justify-between space-y-3">' +
+      '<div><div class="flex justify-between items-start gap-2">' +
+      '<div><h3 class="font-semibold">' + esc(ag.name) + '</h3>' +
+      '<p class="text-xs s-mut">' + esc(ag.role || 'Custom Agent') + '</p></div>' +
+      '<span class="s-card2 text-[11px] px-2.5 py-1 rounded-full shrink-0 text-emerald-500">Saved</span></div>' +
+      '<p class="s-card2 text-xs p-3.5 rounded-2xl mt-3 break-words">"' + esc(ag.system_prompt) + '"</p></div>' +
+      '<div class="flex justify-between items-center text-xs pt-2">' +
+      '<button type="button" onclick="delAg(\'' + ag.id + '\')" class="text-red-400 hover:underline">Delete</button>' +
+      '<button type="button" onclick="pickAg(\'' + ag.id + '\')" class="font-semibold underline">Chat with Agent →</button>' +
+      '</div></div>';
+  }).join('');
+}
+
+async function addAg() {
+  var n = document.getElementById('na-n').value.trim();
+  var r = document.getElementById('na-r').value.trim();
+  var p = document.getElementById('na-p').value.trim();
+  if (!n || !p) { alert('Enter Agent Name and System Prompt.'); return; }
+  if (!sb || !currentUser) { alert('Please sign in again.'); return; }
+  var btn = document.getElementById('na-btn');
+  btn.disabled = true; btn.innerText = 'Saving to Cloud...';
+  var res = await sb.from('agents').insert([{
+    user_id: currentUser.id,
+    name: n,
+    role: r || 'Custom Agent',
+    system_prompt: p
+  }]);
+  btn.disabled = false; btn.innerText = 'Save Agent to Cloud';
+  if (res.error) { alert('Save Error: ' + res.error.message); return; }
+  document.getElementById('na-n').value = '';
+  document.getElementById('na-r').value = '';
+  document.getElementById('na-p').value = '';
+  modal(0);
+  await loadAgents();
+  tab('t-ag');
+}
+
+async function delAg(id) {
+  if (!confirm('Delete this AI Agent permanently?')) return;
+  var res = await sb.from('agents').delete().eq('id', id);
+  if (res.error) { alert('Delete Error: ' + res.error.message); return; }
+  if (activeAgent && activeAgent.id === id) activeAgent = null;
+  loadAgents();
+}
+</script>
+</body>
+</html>
