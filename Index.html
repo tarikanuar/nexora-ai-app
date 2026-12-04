@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexora AI — Hybrid AI Agent Builder & Automation Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body { background-color: #09090b; color: #f4f4f5; font-family: system-ui, -apple-system, sans-serif; }
+    .glass-card { background: #18181b; border: 1px solid #27272a; }
+    .nav-active { background: #2563eb; color: #ffffff; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col md:flex-row">
+
+  <!-- Mobile Top Header -->
+  <div class="md:hidden flex items-center justify-between p-4 bg-zinc-900 border-b border-zinc-800 sticky top-0 z-50">
+    <div class="flex items-center gap-2 font-bold text-lg text-white">
+      <i class="fa-solid fa-robot text-blue-500"></i> Nexora AI
+    </div>
+    <button onclick="toggleSidebar()" class="text-zinc-300 text-xl px-2 py-1 rounded hover:bg-zinc-800">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </div>
+
+  <!-- Sidebar -->
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-zinc-900 border-r border-zinc-800 transform -translate-x-full md:translate-x-0 md:static transition-transform duration-200 flex flex-col justify-between p-4">
+    <div>
+      <div class="hidden md:flex items-center gap-2 font-bold text-xl text-white mb-8 px-2">
+        <i class="fa-solid fa-robot text-blue-500"></i> Nexora AI
+        <span class="text-xs bg-blue-500/20 text-blue-400 px-2 py-0.5 rounded-full">SaaS</span>
+      </div>
+
+      <nav class="space-y-2">
+        <button onclick="showTab('overview', this)" class="nav-btn nav-active w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition">
+          <i class="fa-solid fa-chart-pie w-5"></i> Overview
+        </button>
+        <button onclick="showTab('agents', this)" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-400 hover:bg-zinc-800 hover:text-white transition">
+          <i class="fa-solid fa-brain w-5"></i> AI Agents
+        </button>
+        <button onclick="showTab('automations', this)" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-400 hover:bg-zinc-800 hover:text-white transition">
+          <i class="fa-solid fa-bolt w-5"></i> Automations
+        </button>
+        <button onclick="showTab('leads', this)" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-400 hover:bg-zinc-800 hover:text-white transition">
+          <i class="fa-solid fa-users w-5"></i> Leads & Logs
+        </button>
+        <button onclick="showTab('billing', this)" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-400 hover:bg-zinc-800 hover:text-white transition">
+          <i class="fa-solid fa-credit-card w-5"></i> Subscription
+        </button>
+      </nav>
+    </div>
+
+    <div class="glass-card p-3 rounded-xl mt-6">
+      <div class="flex justify-between items-center text-xs text-zinc-400 mb-1">
+        <span>Free Plan</span>
+        <span>1 / 1 Agent</span>
+      </div>
+      <div class="w-full bg-zinc-800 h-1.5 rounded-full overflow-hidden mb-3">
+        <div class="bg-blue-500 h-full w-full"></div>
+      </div>
+      <button onclick="showTab('billing')" class="w-full py-1.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold rounded-lg transition">
+        Upgrade to Pro
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-4 md:p-8 max-w-6xl mx-auto w-full">
+
+    <!-- 1. OVERVIEW TAB -->
+    <section id="overview" class="tab-section space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 class="text-2xl font-bold text-white">Dashboard Overview</h1>
+          <p class="text-sm text-zinc-400">Welcome back! Here is your AI workforce performance.</p>
+        </div>
+        <button onclick="showTab('agents')" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 w-fit">
+          <i class="fa-solid fa-plus"></i> New AI Agent
+        </button>
+      </div>
+
+      <!-- Stats Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass-card p-5 rounded-xl">
+          <p class="text-xs text-zinc-400">Active AI Agents</p>
+          <h3 id="stat-agents" class="text-2xl font-bold text-white mt-1">1</h3>
+          <span class="text-xs text-emerald-400 mt-2 inline-block"><i class="fa-solid fa-circle-check"></i> Online & Secured</span>
+        </div>
+        <div class="glass-card p-5 rounded-xl">
+          <p class="text-xs text-zinc-400">Total Conversations</p>
+          <h3 class="text-2xl font-bold text-white mt-1">142</h3>
+          <span class="text-xs text-emerald-400 mt-2 inline-block">+18% this week</span>
+        </div>
+        <div class="glass-card p-5 rounded-xl">
+          <p class="text-xs text-zinc-400">Leads Captured</p>
+          <h3 class="text-2xl font-bold text-white mt-1">38</h3>
+          <span class="text-xs text-blue-400 mt-2 inline-block">Synced to CRM</span>
+        </div>
+        <div class="glass-card p-5 rounded-xl">
+          <p class="text-xs text-zinc-400">Automation Runs</p>
+          <h3 class="text-2xl font-bold text-white mt-1">96</h3>
+          <span class="text-xs text-zinc-400 mt-2 inline-block">100% Success rate</span>
+        </div>
+      </div>
+
+      <!-- Recent Activity -->
+      <div class="glass-card p-5 rounded-xl">
+        <h2 class="text-base font-semibold text-white mb-4">Recent Agent Activity</h2>
+        <div class="space-y-3 text-sm">
+          <div class="flex items-center justify-between p-3 bg-zinc-900/70 rounded-lg border border-zinc-800">
+            <div class="flex items-center gap-3">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span><strong>Sales Support Bot</strong> captured a new lead (alex@company.com)</span>
+            </div>
+            <span class="text-xs text-zinc-500">2 mins ago</span>
+          </div>
+          <div class="flex items-center justify-between p-3 bg-zinc-900/70 rounded-lg border border-zinc-800">
+            <div class="flex items-center gap-3">
+              <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+              <span><strong>Automation Triggered:</strong> Sent lead data to Google Sheets</span>
+            </div>
+            <span class="text-xs text-zinc-500">15 mins ago</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. AI AGENTS TAB -->
+    <section id="agents" class="tab-section hidden space-y-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <h1 class="text-2xl font-bold text-white">AI Agents Builder</h1>
+          <p class="text-sm text-zinc-400">Create and train custom AI agents for your business.</p>
+        </div>
+        <button onclick="openModal()" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-lg text-sm font-medium">
+          + Create Agent
+        </button>
+      </div>
+
+      <div id="agents-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="glass-card p-5 rounded-xl flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-start">
+              <h3 class="font-bold text-lg text-white">E-Commerce Support Pro</h3>
+              <span class="text-xs bg-emerald-500/20 text-emerald-400 px-2 py-1 rounded">Active</span>
+            </div>
+            <p class="text-xs text-zinc-400 mt-1">Role: Customer Support & Order Tracking</p>
+            <p class="text-sm text-zinc-300 mt-3 bg-zinc-900 p-3 rounded-lg border border-zinc-800">
+              "You are a helpful store assistant. Answer product questions and collect customer email for order updates."
+            </p>
+          </div>
+          <div class="flex items-center justify-between mt-4 pt-3 border-t border-zinc-800 text-xs text-zinc-400">
+            <span><i class="fa-solid fa-shield-halved text-blue-400"></i> API Secured</span>
+            <button onclick="alert('Embed Code Copied! Ready to paste on any website.')" class="text-blue-400 hover:underline">Get Embed Code</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. AUTOMATIONS TAB -->
+    <section id="automations" class="tab-section hidden space-y-6">
+      <div>
+        <h1 class="text-2xl font-bold text-white">Workflow Automations</h1>
+        <p class="text-sm text-zinc-400">Connect your AI agents with external tools automatically.</p>
+      </div>
+
+      <div class="space-y-3">
+        <div class="glass-card p-4 rounded-xl flex items-center justify-between">
+          <div>
+            <h3 class="font-semibold text-white">New Lead Captured → Save to Google Sheets</h3>
+            <p class="text-xs text-zinc-400">Automatically logs customer name, email & query into your sheet.</p>
+          </div>
+          <input type="checkbox" checked class="w-5 h-5 accent-blue-600 cursor-pointer">
+        </div>
+        <div class="glass-card p-4 rounded-xl flex items-center justify-between">
+          <div>
+            <h3 class="font-semibold text-white">High-Intent Buyer → Instant Email Alert</h3>
+            <p class="text-xs text-zinc-400">Notifies your sales team immediately when a user asks for pricing.</p>
+          </div>
+          <input type="checkbox" checked class="w-5 h-5 accent-blue-600 cursor-pointer">
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LEADS & LOGS TAB -->
+    <section id="leads" class="tab-section hidden space-y-6">
+      <div>
+        <h1 class="text-2xl font-bold text-white">Captured Leads & Chat Logs</h1>
+        <p class="text-sm text-zinc-400">View leads collected by your AI agents.</p>
+      </div>
+
+      <div class="glass-card rounded-xl overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-zinc-900 text-zinc-400 border-b border-zinc-800">
+            <tr>
+              <th class="p-4">Customer Name</th>
+              <th class="p-4">Email</th>
+              <th class="p-4">Agent Used</th>
+              <th class="p-4">Status</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-zinc-800">
+            <tr>
+              <td class="p-4 font-medium text-white">Alex Morgan</td>
+              <td class="p-4 text-zinc-300">alex@techcorp.io</td>
+              <td class="p-4 text-zinc-400">E-Commerce Support Pro</td>
+              <td class="p-4"><span class="bg-emerald-500/20 text-emerald-400 text-xs px-2 py-1 rounded">Qualified</span></td>
+            </tr>
+            <tr>
+              <td class="p-4 font-medium text-white">Sarah Jenkins</td>
+              <td class="p-4 text-zinc-300">sarah@agency.co</td>
+              <td class="p-4 text-zinc-400">E-Commerce Support Pro</td>
+              <td class="p-4"><span class="bg-blue-500/20 text-blue-400 text-xs px-2 py-1 rounded">Follow-up</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. BILLING & SUBSCRIPTION TAB -->
+    <section id="billing" class="tab-section hidden space-y-6">
+      <div>
+        <h1 class="text-2xl font-bold text-white">Subscription Plans</h1>
+        <p class="text-sm text-zinc-400">Scale your AI workforce with flexible B2B plans.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="glass-card p-6 rounded-xl border border-zinc-800">
+          <h3 class="text-lg font-bold text-white">Starter (Free)</h3>
+          <p class="text-3xl font-bold text-white mt-2">$0 <span class="text-sm font-normal text-zinc-400">/ month</span></p>
+          <ul class="mt-4 space-y-2 text-sm text-zinc-300">
+            <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i> 1 Active AI Agent</li>
+            <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i> 50 Messages / month</li>
+            <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i> Standard Security</li>
+          </ul>
+          <button class="mt-6 w-full py-2 bg-zinc-800 text-zinc-400 rounded-lg text-sm font-medium cursor-default">Current Plan</button>
+        </div>
+
+        <div class="glass-card p-6 rounded-xl border-2 border-blue-600 relative">
+          <span class="absolute -top-3 right-4 bg-blue-600 text-white text-xs px-2.5 py-0.5 rounded-full font-semibold">POPULAR</span>
+          <h3 class="text-lg font-bold text-white">Pro Business</h3>
+          <p class="text-3xl font-bold text-white mt-2">$29 <span class="text-sm font-normal text-zinc-400">/ month</span></p>
+          <ul class="mt-4 space-y-2 text-sm text-zinc-300">
+            <li><i class="fa-solid fa-check text-blue-400 mr-2"></i> Unlimited AI Agents</li>
+            <li><i class="fa-solid fa-check text-blue-400 mr-2"></i> Unlimited Messages & Leads</li>
+            <li><i class="fa-solid fa-check text-blue-400 mr-2"></i> Custom Branding & Webhooks</li>
+            <li><i class="fa-solid fa-check text-blue-400 mr-2"></i> Bank-Grade API Proxy Security</li>
+          </ul>
+          <button onclick="alert('Payment Gateway (Lemon Squeezy / Razorpay) will connect here in the next step!')" class="mt-6 w-full py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-sm font-semibold transition">
+            Upgrade to Pro
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Create Agent Modal -->
+  <div id="agent-modal" class="fixed inset-0 bg-black/70 hidden items-center justify-center p-4 z-50">
+    <div class="glass-card p-6 rounded-xl max-w-md w-full space-y-4">
+      <div class="flex justify-between items-center">
+        <h3 class="text-lg font-bold text-white">Create New AI Agent</h3>
+        <button onclick="closeModal()" class="text-zinc-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div>
+        <label class="text-xs text-zinc-400">Agent Name</label>
+        <input id="new-agent-name" type="text" placeholder="e.g., Real Estate Booking Bot" class="w-full mt-1 p-2.5 bg-zinc-900 border border-zinc-700 rounded-lg text-sm text-white">
+      </div>
+      <div>
+        <label class="text-xs text-zinc-400">Business Type</label>
+        <input id="new-agent-role" type="text" placeholder="e.g., Appointment & Lead Capture" class="w-full mt-1 p-2.5 bg-zinc-900 border border-zinc-700 rounded-lg text-sm text-white">
+      </div>
+      <div>
+        <label class="text-xs text-zinc-400">System Instructions (Prompt)</label>
+        <textarea id="new-agent-prompt" rows="3" placeholder="Tell the AI how to behave..." class="w-full mt-1 p-2.5 bg-zinc-900 border border-zinc-700 rounded-lg text-sm text-white"></textarea>
+      </div>
+      <button onclick="addAgent()" class="w-full py-2.5 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-sm font-semibold">
+        Save & Deploy Agent
+      </button>
+    </div>
+  </div>
+
+  <script>
+    let agentCount = 1;
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('-translate-x-full');
+    }
+
+    function showTab(tabId, btn) {
+      document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
+      document.getElementById(tabId).classList.remove('hidden');
+
+      if (btn) {
+        document.querySelectorAll('.nav-btn').forEach(b => {
+          b.classList.remove('nav-active', 'text-white');
+          b.classList.add('text-zinc-400');
+        });
+        btn.classList.add('nav-active');
+        btn.classList.remove('text-zinc-400');
+      }
+      if (window.innerWidth < 768) {
+        document.getElementById('sidebar').classList.add('-translate-x-full');
+      }
+    }
+
+    function openModal() {
+      document.getElementById('agent-modal').classList.remove('hidden');
+      document.getElementById('agent-modal').classList.add('flex');
+    }
+
+    function closeModal() {
+      document.getElementById('agent-modal').classList.add('hidden');
+      document.getElementById('agent-modal').classList.remove('flex');
+    }
+
+    function addAgent() {
+      const name = document.getElementById('new-agent-name').value.trim();
+      const role = document.getElementById('new-agent-role').value.trim();
+      const prompt = document.getElementById('new-agent-prompt').value.trim();
+
+      if (!name || !prompt) {
+        alert('Please enter Agent Name and System Instructions.');
+        return;
+      }
+
+      agentCount++;
+      document.getElementById('stat-agents').innerText = agentCount;
+
+      const card = `
+        <div class="glass-card p-5 rounded-xl flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-start">
+              <h3 class="font-bold text-lg text-white">${name}</h3>
+              <span class="text-xs bg-emerald-500/20 text-emerald-400 px-2 py-1 rounded">Active</span>
+            </div>
+            <p class="text-xs text-zinc-400 mt-1">Role: ${role || 'Custom AI Assistant'}</p>
+            <p class="text-sm text-zinc-300 mt-3 bg-zinc-900 p-3 rounded-lg border border-zinc-800">"${prompt}"</p>
+          </div>
+          <div class="flex items-center justify-between mt-4 pt-3 border-t border-zinc-800 text-xs text-zinc-400">
+            <span><i class="fa-solid fa-shield-halved text-blue-400"></i> API Secured</span>
+            <button onclick="alert('Embed Code Copied!')" class="text-blue-400 hover:underline">Get Embed Code</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('agents-grid').insertAdjacentHTML('beforeend', card);
+      document.getElementById('new-agent-name').value = '';
+      document.getElementById('new-agent-role').value = '';
+      document.getElementById('new-agent-prompt').value = '';
+      closeModal();
+    }
+  </script>
+</body>
+                                                                                           </html>
+                                                                                           
