@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Refund & Cancellation Policy — Xora AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root { --bg: #ffffff; --card: #f0f4f9; --txt: #1f1f1f; --mut: #5f6368; --btn: #1f1f1f; --btxt: #ffffff; }
+html.dark { --bg: #131314; --card: #1e1f20; --txt: #e3e3e3; --mut: #9aa0a6; --btn: #e3e3e3; --btxt: #131314; }
+body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--txt); }
+.s-card { background: var(--card); }
+.s-mut { color: var(--mut); }
+.s-btn { background: var(--btn); color: var(--btxt); }
+.grad { background: linear-gradient(90deg, #06b6d4, #3b82f6, #8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+</style>
+<script>
+try { if (localStorage.getItem('nx_t') === 'light') document.documentElement.classList.remove('dark'); } catch (e) {}
+</script>
+</head>
+<body class="min-h-screen antialiased px-4 py-8 md:py-12">
+  <div class="max-w-3xl mx-auto space-y-6">
+    <header class="flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2 font-semibold text-lg">
+        <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none"><rect x="2.5" y="2.5" width="27" height="27" rx="8" stroke="#3b82f6" stroke-width="2.5"/><path d="M10.5 10.5L21.5 21.5M21.5 10.5L10.5 21.5" stroke="#06b6d4" stroke-width="2.8" stroke-linecap="round"/></svg>
+        <span>Xora <span class="grad">AI</span></span>
+      </a>
+      <a href="index.html" class="s-btn px-4 py-2 rounded-full text-xs font-semibold">Back to App</a>
+    </header>
+
+    <main class="s-card p-6 md:p-8 rounded-3xl space-y-5 text-sm leading-relaxed">
+      <div>
+        <h1 class="text-2xl md:text-3xl font-semibold">Refund & Cancellation Policy</h1>
+        <p class="text-xs s-mut mt-1">Last Updated: December 6, 2026</p>
+      </div>
+
+      <p class="s-mut">We want you to be confident when upgrading to Xora AI Pro Business. Please review our subscription cancellation and refund terms below.</p>
+
+      <section class="space-y-2">
+        <h2 class="text-base font-semibold">1. Free Starter Plan</h2>
+        <p class="s-mut">We offer a free Starter plan (1 AI agent and 3 messages per day) so you can evaluate Xora AI before purchasing a paid subscription.</p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-base font-semibold">2. Subscription Cancellation</h2>
+        <p class="s-mut">You may cancel your Pro Business ($29/month) subscription at any time before your next billing date. After cancellation, you will not be charged again, and your Pro features will remain active until the end of the current paid billing cycle. After that, your account will automatically revert to the free Starter plan.</p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-base font-semibold">3. 14-Day Refund Eligibility</h2>
+        <p class="s-mut">First-time Pro Business subscribers may request a full refund within <strong style="color:var(--txt)">14 days</strong> of their initial purchase if they are unsatisfied or experience unresolved technical issues. Renewal charges after the first billing cycle are generally non-refundable unless required by applicable consumer law or caused by a billing error.</p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-base font-semibold">4. How to Request a Refund</h2>
+        <p class="s-mut">To request a refund or cancellation assistance, email <a href="mailto:YOUR_EMAIL@gmail.com" class="text-cyan-400 hover:underline">YOUR_EMAIL@gmail.com</a> from your registered Xora AI account email with your order receipt or transaction ID. Approved refunds are processed back to the original payment method within 5–10 business days.</p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-base font-semibold">5. Policy Abuse</h2>
+        <p class="s-mut">Accounts suspended for violating our Terms of Service or abusing API quotas are not eligible for refunds.</p>
+      </section>
+    </main>
+
+    <footer class="flex items-center justify-center flex-wrap gap-4 text-xs s-mut pt-2">
+      <a href="terms.html" class="hover:underline">Terms of Service</a>
+      <span>·</span>
+      <a href="privacy.html" class="hover:underline">Privacy Policy</a>
+      <span>·</span>
+      <a href="refund.html" class="font-semibold" style="color:var(--txt)">Refund Policy</a>
+    </footer>
+  </div>
+</body>
+</html>
