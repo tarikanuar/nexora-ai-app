@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Privacy Policy — Xora AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root { --bg: #ffffff; --card: #f0f4f9; --txt: #1f1f1f; --mut: #5f6368; --btn: #1f1f1f; --btxt: #ffffff; }
+html.dark { --bg: #131314; --card: #1e1f20; --txt: #e3e3e3; --mut: #9aa0a6; --btn: #e3e3e3; --btxt: #131314; }
+body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--txt); }
+.s-card { background: var(--card); }
+.s-mut { color: var(--mut); }
+.s-btn { background: var(--btn); color: var(--btxt); }
+.grad { background: linear-gradient(90deg, #06b6d4, #3b82f6, #8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+</style>
+<script>
+try { if (localStorage.getItem('nx_t') === 'light') document.documentElement.classList.remove('dark'); } catch (e) {}
+</script>
+</head>
+<body class="min-h-screen antialiased px-4 py-8 md:py-12">
+  <div class="max-w-3xl mx-auto space-y-6">
+    <header class="flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2 font-semibold text-lg">
+        <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none"><rect x="2.5" y="2.5" width="27" height="27" rx="8" stroke="#3b82f6" stroke-width="2.5"/><path d="M10.5 10.5L21.5 21.5M21.5 10.5L10.5 21.5" stroke="#06b6d4" stroke-width="2.8" stroke-linecap="round"/></svg>
+        <span>Xora <span class="grad">AI</span></span>
+      </a>
+      <a href="index.html" class="s-btn px-4 py-2 rounded-full text-xs font-semibold">Back to App</a>
+    </header>
+
+    <main class="s-card p-6 md:p-8 rounded-3xl space-y-5 text-sm leading-relaxed">
+      <div>
+        <h1 class="text-2xl md:text-3xl font-semibold">Privacy Policy</h1>
+        <p class="text-xs s-mut mt-1">Last Updated: December 6, 2026</p>
+      </div>
+
+      <p class="s-mut">Xora AI respects your privacy. This Privacy Policy explains what data we collect, how we use it, and your rights regarding your personal information.</p>
+
+      <section class="space-y-2">
+        <h2 class="text-base font-semibold">1. Information We Collect</h2>
+        <ul class="list-disc pl-5 space-y-1.5 s-mut">
+          <li><strong style="color:var(--txt)">Account Information:</strong> Your email address and authentication identifiers when you create an account.</li>
+          <li><strong style="color:var(--txt)">Agent & Knowledge Base Data:</strong> Agent names, roles, system prompts, and text extracted from TXT or PDF files you upload.</li>
+          <li><strong style="color:var(--txt)">Chat Messages:</strong> Conversations between you (or your public link visitors) and your AI agents, stored to display chat history and analytics.</li>
+          <li><strong style="color:var(--txt)">Technical & Security Data:</strong> Temporary IP address checks for rate limiting and spam protection, plus browser local storage for theme and display preferences.</li>
+        </ul>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-base font-semibold">2. How We Use Your Data</h2>
+        <p class="s-mut">We use your information strictly to operate Xora AI, authenticate your account, generate AI agent replies, enforce plan quotas, deliver user-configured webhooks, and prevent abuse or unauthorized access. We never sell your personal data.</p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-base font-semibold">3. Third-Party Service Providers</h2>
+        <ul class="list-disc pl-5 space-y-1.5 s-mut">
+          <li><strong style="color:var(--txt)">Supabase:</strong> Used for secure user authentication, cloud database storage, and serverless edge functions.</li>
+          <li><strong style="color:var(--txt)">Google Gemini API:</strong> Processes prompts, knowledge base excerpts, and user messages to generate AI responses.</li>
+          <li><strong style="color:var(--txt)">Payment Processors:</strong> When you subscribe to a paid plan, billing details are handled directly by our third-party payment provider. Xora AI does not store full credit card numbers.</li>
+        </ul>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-base font-semibold">4. Data Retention & Your Rights</h2>
+        <p class="s-mut">You can delete individual agents or clear your saved chat history directly inside the Xora AI dashboard at any time. To request complete deletion of your account and associated records, email us at <a href="mailto:YOUR_EMAIL@gmail.com" class="text-cyan-400 hover:underline">YOUR_EMAIL@gmail.com</a>.</p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-base font-semibold">5. Data Security</h2>
+        <p class="s-mut">All traffic is encrypted via HTTPS, private agents require authenticated owner sessions, and database records are protected by access controls. Please do not upload sensitive personal, government, or financial secrets into public agent knowledge bases.</p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-base font-semibold">6. Contact</h2>
+        <p class="s-mut">If you have privacy questions or data requests, contact <a href="mailto:YOUR_EMAIL@gmail.com" class="text-cyan-400 hover:underline">YOUR_EMAIL@gmail.com</a>.</p>
+      </section>
+    </main>
+
+    <footer class="flex items-center justify-center flex-wrap gap-4 text-xs s-mut pt-2">
+      <a href="terms.html" class="hover:underline">Terms of Service</a>
+      <span>·</span>
+      <a href="privacy.html" class="font-semibold" style="color:var(--txt)">Privacy Policy</a>
+      <span>·</span>
+      <a href="refund.html" class="hover:underline">Refund Policy</a>
+    </footer>
+  </div>
+</body>
+</html>
